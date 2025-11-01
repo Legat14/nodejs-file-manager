@@ -10,3 +10,4 @@ Replace your_username with your actually user name
 - cd cd path_to_directory - change directory
 - up - change directory one folder up
 - ls - print all folders and files of the current location
+- cat path_to_file - print file content

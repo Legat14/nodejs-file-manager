@@ -4,6 +4,7 @@ import { printDirectory } from "./printDirectory.js";
 import { USER_NAME } from "./constants.js";
 import { changeDirectory } from "./changeDirectory.js";
 import { printDirectoryList } from "./printDirectoryList.js";
+import { printFileContent } from "./printFileContent.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -48,6 +49,11 @@ export function initInterface() {
         printDirectory();
         readline.prompt();
       });
+    } else if (command.startsWith("cat ")) {
+      const path = command.split(" ")[1] || "none";
+      printFileContent(path, readline);
+    } else if (command === "cat") {
+      printFileContent("none", readline);
     } else {
       console.log("\nInvalid input\n");
       printDirectory();
