@@ -1,22 +1,10 @@
-import process, { argv, stdin, stderr } from "node:process";
+import os from "node:os";
+import { changeDirectory } from "./changeDirectory.js";
+import { initInterface } from "./initInterface.js";
+import { USER_NAME } from "./constants.js";
+import { printDirectory } from "./printDirectory.js";
 
-const userName = (
-  argv.find((arg) => arg.startsWith("--username=")) || "Mr. X"
-).replace("--username=", "");
-
-console.log(`\nWelcome to the File Manager, ${userName}!\n`);
-
-process.on("SIGINT", () => {
-  stdin.destroy();
-});
-
-stdin.on("close", () => {
-  console.log(`\nThank you for using File Manager, ${userName}, goodbye!\n`);
-});
-
-stdin.on("data", (data) => {
-  const command = data.toString().trim();
-  if (command === ".exit") {
-    stdin.destroy();
-  }
-});
+console.log(`\nWelcome to the File Manager, ${USER_NAME}!\n`);
+changeDirectory(os.homedir());
+printDirectory();
+initInterface();
