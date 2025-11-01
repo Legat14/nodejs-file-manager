@@ -5,6 +5,7 @@ import { USER_NAME } from "./constants.js";
 import { changeDirectory } from "./changeDirectory.js";
 import { printDirectoryList } from "./printDirectoryList.js";
 import { printFileContent } from "./printFileContent.js";
+import { createFile } from "./createFile.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -54,6 +55,17 @@ export function initInterface() {
       printFileContent(path, readline);
     } else if (command === "cat") {
       printFileContent("none", readline);
+    } else if (command.startsWith("add ")) {
+      const path = command.split(" ")[1] || "none";
+      createFile(path, readline).then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command === "add") {
+      createFile("none", readline).then(() => {
+        printDirectory();
+        readline.prompt();
+      });
     } else {
       console.log("\nInvalid input\n");
       printDirectory();

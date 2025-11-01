@@ -11,3 +11,4 @@ Replace your_username with your actually user name
 - up - change directory one folder up
 - ls - print all folders and files of the current location
 - cat path_to_file - print file content
+- add new_file_name - create new file
