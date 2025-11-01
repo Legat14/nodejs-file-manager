@@ -6,6 +6,8 @@ import { changeDirectory } from "./changeDirectory.js";
 import { printDirectoryList } from "./printDirectoryList.js";
 import { printFileContent } from "./printFileContent.js";
 import { createFile } from "./createFile.js";
+import { createFolder } from "./createFolder.js";
+import { renameFile } from "./renameFile.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -33,7 +35,7 @@ export function initInterface() {
       stdin.destroy();
       readline.close();
     } else if (command.startsWith("cd ")) {
-      const path = command.split(" ")[1] || "none";
+      const path = command.replace("cd ", "") || "none";
       changeDirectory(path);
       printDirectory();
       readline.prompt();
@@ -51,18 +53,41 @@ export function initInterface() {
         readline.prompt();
       });
     } else if (command.startsWith("cat ")) {
-      const path = command.split(" ")[1] || "none";
+      const path = command.replace("cat ", "") || "none";
       printFileContent(path, readline);
     } else if (command === "cat") {
       printFileContent("none", readline);
     } else if (command.startsWith("add ")) {
-      const path = command.split(" ")[1] || "none";
-      createFile(path, readline).then(() => {
+      const path = command.replace("add ", "") || "none";
+      createFile(path).then(() => {
         printDirectory();
         readline.prompt();
       });
     } else if (command === "add") {
-      createFile("none", readline).then(() => {
+      createFile("none").then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command.startsWith("mkdir ")) {
+      const path = command.replace("mkdir ", "") || "none";
+      createFolder(path).then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command === "mkdir") {
+      createFolder("none").then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command.startsWith("rn ")) {
+      const pathAndName = command.replace("rn ", "") || "none none";
+      const [path, newName] = pathAndName.split(" ");
+      renameFile(path, newName).then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command === "rn") {
+      renameFile("none", "none").then(() => {
         printDirectory();
         readline.prompt();
       });
