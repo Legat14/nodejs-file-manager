@@ -4,3 +4,9 @@ A simple file manager created as part of the Rolling Scopes School courses
 
 To start the file manager print npm run start -- --username=your_username into console
 Replace your_username with your actually user name
+
+## Available commands:
+
+- cd cd path_to_directory - change directory
+- up - change directory one folder up
+- ls - print all folders and files of the current location

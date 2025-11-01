@@ -3,6 +3,7 @@ import { stdin, stdout } from "node:process";
 import { printDirectory } from "./printDirectory.js";
 import { USER_NAME } from "./constants.js";
 import { changeDirectory } from "./changeDirectory.js";
+import { printDirectoryList } from "./printDirectoryList.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -42,6 +43,11 @@ export function initInterface() {
       changeDirectory("..");
       printDirectory();
       readline.prompt();
+    } else if (command === "ls") {
+      printDirectoryList().then(() => {
+        printDirectory();
+        readline.prompt();
+      });
     } else {
       console.log("\nInvalid input\n");
       printDirectory();
