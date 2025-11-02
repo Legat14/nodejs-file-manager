@@ -8,6 +8,9 @@ export function changeDirectory(path) {
   }
   const resolvedTarget = resolve(cwd(), target);
   try {
+    if (path === "none") {
+      throw new Error("No file name provided");
+    }
     chdir(resolvedTarget);
   } catch (error) {
     console.error("\nOperation failed\n");

@@ -9,6 +9,7 @@ import { createFile } from "./createFile.js";
 import { createFolder } from "./createFolder.js";
 import { renameFile } from "./renameFile.js";
 import { copyFile } from "./copyFile.js";
+import { deleteFile } from "./deleteFile.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -104,6 +105,17 @@ export function initInterface() {
       copyFile(oldPath, newPath, readline, true);
     } else if (command === "mv") {
       copyFile("none", "none", readline, true);
+    } else if (command.startsWith("rm ")) {
+      const path = command.replace("rm ", "") || "none";
+      deleteFile(path).then(() => {
+        printDirectory();
+        readline.prompt();
+      });
+    } else if (command === "rm") {
+      deleteFile("none").then(() => {
+        printDirectory();
+        readline.prompt();
+      });
     } else {
       console.log("\nInvalid input\n");
       printDirectory();
