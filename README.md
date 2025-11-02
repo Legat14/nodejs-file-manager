@@ -22,3 +22,4 @@ Replace your_username with your actually user name
 - os --homedir - print home directory
 - os --username - print user name
 - os --architecture - print CPU architecture
+- hash path_to_file - print file hash

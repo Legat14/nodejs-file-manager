@@ -11,6 +11,7 @@ import { renameFile } from "./renameFile.js";
 import { copyFile } from "./copyFile.js";
 import { deleteFile } from "./deleteFile.js";
 import { printOsInfo } from "./printOsInfo.js";
+import { printFileHash } from "./printFileHash.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -92,6 +93,9 @@ export function initInterface() {
       printOsInfo(arg);
       printDirectory();
       readline.prompt();
+    } else if (command.startsWith("hash ")) {
+      const path = command.replace("hash ", "").trim() || "none";
+      printFileHash(path, readline);
     } else {
       console.log("\nInvalid input\n");
       printDirectory();
