@@ -17,3 +17,8 @@ Replace your_username with your actually user name
 - cp path_to_file path_to_new_directory - copy file (the file won't be copied if source file doesn't exist or destination file already exists)
 - mv path_to_file path_to_new_directory - move file (the file won't be moved if source file doesn't exist or destination file already exists)
 - rm path_to_file - delete file
+- os --EOL - print End of line marker
+- os --cpus - print information about logical CPUs
+- os --homedir - print home directory
+- os --username - print user name
+- os --architecture - print CPU architecture

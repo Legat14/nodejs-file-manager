@@ -10,6 +10,7 @@ import { createFolder } from "./createFolder.js";
 import { renameFile } from "./renameFile.js";
 import { copyFile } from "./copyFile.js";
 import { deleteFile } from "./deleteFile.js";
+import { printOsInfo } from "./printOsInfo.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -41,10 +42,6 @@ export function initInterface() {
       changeDirectory(path);
       printDirectory();
       readline.prompt();
-    } else if (command === "cd") {
-      changeDirectory("none");
-      printDirectory();
-      readline.prompt();
     } else if (command === "up") {
       changeDirectory("..");
       printDirectory();
@@ -57,27 +54,15 @@ export function initInterface() {
     } else if (command.startsWith("cat ")) {
       const path = command.replace("cat ", "") || "none";
       printFileContent(path, readline);
-    } else if (command === "cat") {
-      printFileContent("none", readline);
     } else if (command.startsWith("add ")) {
       const path = command.replace("add ", "") || "none";
       createFile(path).then(() => {
         printDirectory();
         readline.prompt();
       });
-    } else if (command === "add") {
-      createFile("none").then(() => {
-        printDirectory();
-        readline.prompt();
-      });
     } else if (command.startsWith("mkdir ")) {
       const path = command.replace("mkdir ", "") || "none";
       createFolder(path).then(() => {
-        printDirectory();
-        readline.prompt();
-      });
-    } else if (command === "mkdir") {
-      createFolder("none").then(() => {
         printDirectory();
         readline.prompt();
       });
@@ -88,34 +73,25 @@ export function initInterface() {
         printDirectory();
         readline.prompt();
       });
-    } else if (command === "rn") {
-      renameFile("none", "none").then(() => {
-        printDirectory();
-        readline.prompt();
-      });
     } else if (command.startsWith("cp ")) {
       const paths = command.replace("cp ", "") || "none none";
       const [oldPath, newPath] = paths.split(" ");
       copyFile(oldPath, newPath, readline);
-    } else if (command === "cp") {
-      copyFile("none", "none", readline);
     } else if (command.startsWith("mv ")) {
       const paths = command.replace("mv ", "") || "none none";
       const [oldPath, newPath] = paths.split(" ");
       copyFile(oldPath, newPath, readline, true);
-    } else if (command === "mv") {
-      copyFile("none", "none", readline, true);
     } else if (command.startsWith("rm ")) {
       const path = command.replace("rm ", "") || "none";
       deleteFile(path).then(() => {
         printDirectory();
         readline.prompt();
       });
-    } else if (command === "rm") {
-      deleteFile("none").then(() => {
-        printDirectory();
-        readline.prompt();
-      });
+    } else if (command.startsWith("os ")) {
+      const arg = command.replace("os ", "").trim() || "none";
+      printOsInfo(arg);
+      printDirectory();
+      readline.prompt();
     } else {
       console.log("\nInvalid input\n");
       printDirectory();
