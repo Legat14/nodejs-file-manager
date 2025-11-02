@@ -98,6 +98,12 @@ export function initInterface() {
       copyFile(oldPath, newPath, readline);
     } else if (command === "cp") {
       copyFile("none", "none", readline);
+    } else if (command.startsWith("mv ")) {
+      const paths = command.replace("mv ", "") || "none none";
+      const [oldPath, newPath] = paths.split(" ");
+      copyFile(oldPath, newPath, readline, true);
+    } else if (command === "mv") {
+      copyFile("none", "none", readline, true);
     } else {
       console.log("\nInvalid input\n");
       printDirectory();

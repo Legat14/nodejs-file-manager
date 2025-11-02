@@ -1,8 +1,13 @@
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { createReadStream, createWriteStream } from "node:fs";
 import { printDirectory } from "./printDirectory.js";
 
-export async function copyFile(oldPath, newPath, readline) {
+export async function copyFile(
+  oldPath,
+  newPath,
+  readline,
+  deleteFileAfterCopy = false
+) {
   let isOldFileExist = true;
   let isNewFileExist = false;
 
@@ -34,19 +39,37 @@ export async function copyFile(oldPath, newPath, readline) {
 
     readStream.on("error", () => {
       console.error("\nOperation failed\n");
+      printDirectory();
+      readline.prompt();
     });
 
     writeStream.on("error", () => {
       console.error("\nOperation failed\n");
+      printDirectory();
+      readline.prompt();
     });
 
     writeStream.on("finish", () => {
-      console.log(`\nFile copied from ${oldPath} to ${newPath} successfully\n`);
-    });
-
-    writeStream.on("close", () => {
-      printDirectory();
-      readline.prompt();
+      if (deleteFileAfterCopy) {
+        try {
+          rm(oldPath).then(() => {
+            console.log(
+              `\nFile moved from ${oldPath} to ${newPath} successfully\n`
+            );
+            printDirectory();
+            readline.prompt();
+          });
+        } catch (error) {
+          console.error("\nOperation failed\n");
+        }
+      } else {
+        console.log(
+          `\nFile copied from ${oldPath} to ${newPath} successfully\n`
+        );
+        printDirectory();
+        readline.prompt();
+      }
+      readStream.close();
     });
 
     readStream.pipe(writeStream);
