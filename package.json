@@ -1,0 +1,21 @@
+{
+  "name": "nodejs-file-manager",
+  "version": "1.0.0",
+  "description": "A simple file manager created as part of the Rolling Scopes School courses",
+  "homepage": "https://github.com/Legat14/nodejs-file-manager#readme",
+  "bugs": {
+    "url": "https://github.com/Legat14/nodejs-file-manager/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Legat14/nodejs-file-manager.git"
+  },
+  "license": "ISC",
+  "author": "Legat_14",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
