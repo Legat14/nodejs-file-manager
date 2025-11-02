@@ -31,7 +31,9 @@ export async function copyFile(
       oldPath === "none" ||
       newPath === "none"
     ) {
-      throw new Error("Source file exists or invalid paths provided");
+      throw new Error(
+        "Source file doesn't exist or destination file exists or invalid paths provided"
+      );
     }
 
     const readStream = createReadStream(oldPath);

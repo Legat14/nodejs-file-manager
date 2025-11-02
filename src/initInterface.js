@@ -12,6 +12,8 @@ import { copyFile } from "./copyFile.js";
 import { deleteFile } from "./deleteFile.js";
 import { printOsInfo } from "./printOsInfo.js";
 import { printFileHash } from "./printFileHash.js";
+import { compressFile } from "./compressFile.js";
+import { decompressFile } from "./decompressFile.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -96,6 +98,14 @@ export function initInterface() {
     } else if (command.startsWith("hash ")) {
       const path = command.replace("hash ", "").trim() || "none";
       printFileHash(path, readline);
+    } else if (command.startsWith("compress ")) {
+      const paths = command.replace("compress ", "") || "none none";
+      const [oldPath, newPath] = paths.split(" ");
+      compressFile(oldPath, newPath, readline);
+    } else if (command.startsWith("decompress ")) {
+      const paths = command.replace("decompress ", "") || "none none";
+      const [oldPath, newPath] = paths.split(" ");
+      decompressFile(oldPath, newPath, readline);
     } else {
       console.log("\nInvalid input\n");
       printDirectory();

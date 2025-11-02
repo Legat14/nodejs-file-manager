@@ -23,3 +23,6 @@ Replace your_username with your actually user name
 - os --username - print user name
 - os --architecture - print CPU architecture
 - hash path_to_file - print file hash
+- compress path_to_file path_to_destination - compress file
+- decompress path_to_file path_to_destination - decompress file
+- .exit - shut down the File Manager
