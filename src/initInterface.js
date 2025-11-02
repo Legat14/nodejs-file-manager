@@ -8,6 +8,7 @@ import { printFileContent } from "./printFileContent.js";
 import { createFile } from "./createFile.js";
 import { createFolder } from "./createFolder.js";
 import { renameFile } from "./renameFile.js";
+import { copyFile } from "./copyFile.js";
 
 export function initInterface() {
   const readline = createInterface({
@@ -91,6 +92,12 @@ export function initInterface() {
         printDirectory();
         readline.prompt();
       });
+    } else if (command.startsWith("cp ")) {
+      const paths = command.replace("cp ", "") || "none none";
+      const [oldPath, newPath] = paths.split(" ");
+      copyFile(oldPath, newPath, readline);
+    } else if (command === "cp") {
+      copyFile("none", "none", readline);
     } else {
       console.log("\nInvalid input\n");
       printDirectory();

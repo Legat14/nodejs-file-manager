@@ -14,3 +14,4 @@ Replace your_username with your actually user name
 - add new_file_name - create new file
 - mkdir new_directory_name - create new folder
 - rn path_to_file new_filename - rename folder
+- cp path_to_file path_to_new_directory - copy file (the file won't be copied if source file doesn't exist or destination file already exists)
